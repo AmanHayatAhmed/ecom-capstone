@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ProductCard from "../components/ProductCard";
 
 function Home() {
   // State 1: stores the list of products (empty at the start, because no data has arrived yet)
@@ -54,11 +55,13 @@ function Home() {
 
   // If both checks pass, the data is ready, so show the products
   return (
-    <div>
-      {products.map((item) => (
-        // "key" must be unique for every item, so we use the product id
-        <p key={item.id}>{item.title}</p>
-      ))}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4">
+    {
+        products.map((item)=>(
+            <ProductCard key={item.id} product={item} />
+
+        ))}
+      
     </div>
   );
 }

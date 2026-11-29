@@ -2,7 +2,7 @@ import { FaStar, FaHeart, FaShoppingCart } from "react-icons/fa";
 
 function ProductCard({ product }) {
   return (
-    <div className="border rounded-lg p-4 hover:shadow-lg transition">
+    <div className="border rounded-lg p-4 hover:shadow-lg transition-all hover:translate-y-1.5 ">
       <img
         src={product.image}
         alt={product.title}

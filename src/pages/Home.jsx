@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
 import ProductCard from "../components/ProductCard";
-import { Route, Routes, Link } from "react-router-dom";
+import Banner from "../components/Banner";
+import Policies from "../components/Policies";
+import Faq from "../components/Faq";
 
 // The list of category buttons we want to show.
 // "all" is our own special value (it is not from the API), it means "show every product".
@@ -70,12 +72,12 @@ function Home() {
 
   // Check 1: still waiting for data? Show a message and stop here
   if (loading) {
-    return <p>Loading...</p>;
+    return <p className="p-4">Loading...</p>;
   }
 
   // Check 2: did something go wrong? Show the error message and stop here
   if (error) {
-    return <p>{error}</p>;
+    return <p className="p-4">{error}</p>;
   }
 
   // ---------- FILTERING (two sieves, one after the other) ----------
@@ -99,10 +101,13 @@ function Home() {
     item.title.toLowerCase().includes(searchText.toLowerCase())
   );
 
-  // If both checks pass, the data is ready, so show the buttons, search and products
+  // If both checks pass, the data is ready, so show the page
   return (
     // One parent <div> is needed, because a component can return only one parent element
     <div>
+      {/* Banner at the top of the landing page (a simple slider) */}
+      <Banner />
+
       {/* Top row: category buttons on the left, search icon and search bar on the right */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-4">
         {/* Row of category buttons */}
@@ -165,6 +170,12 @@ function Home() {
           <ProductCard key={item.id} product={item} />
         ))}
       </div>
+
+      {/* "What we sell" section: free shipping, returns, support */}
+      <Policies />
+
+      {/* FAQ accordion at the bottom of the page */}
+      <Faq />
     </div>
   );
 }

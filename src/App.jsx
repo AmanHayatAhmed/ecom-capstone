@@ -4,6 +4,7 @@ import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import Login from "./pages/Login";
 import ProductDetails from "./pages/ProductDetails";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
         {/* "*" means any other address, so wrong URLs show a 404 message */}
         <Route path="*" element={<p className="p-4">404: Page not found</p>} />
       </Routes>
+      <Footer />
     </>
   );
 }

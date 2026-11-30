@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
 import ProductCard from "../components/ProductCard";
+import { Route, Routes, Link } from "react-router-dom";
 
 // The list of category buttons we want to show.
 // "all" is our own special value (it is not from the API), it means "show every product".
